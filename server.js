@@ -14,7 +14,9 @@ const server = http.createServer(async (req, res) => {
     return res.end();
   }
 
-  if (req.url === "/health" && req.method === "GET") {
+  const pathname = new URL(req.url, "http://localhost").pathname.replace(/\/+$/, "") || "/";
+
+  if ((pathname === "/health" || pathname === "/") && req.method === "GET") {
     res.writeHead(200);
     return res.end(JSON.stringify({ status: "Айпери сервер работает" }));
   }
