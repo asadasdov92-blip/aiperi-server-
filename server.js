@@ -18,7 +18,7 @@ const server = http.createServer(async (req, res) => {
 
   if ((pathname === "/health" || pathname === "/") && req.method === "GET") {
     res.writeHead(200);
-    return res.end(JSON.stringify({ status: "Айпери сервер работает" }));
+    return res.end(JSON.stringify({ status: "Айпери сервер работает", openaiKeyConfigured: Boolean(process.env.OPENAI_API_KEY) }));
   }
 
   if (req.url === "/session" && req.method === "POST") {
